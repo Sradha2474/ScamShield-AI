@@ -42,7 +42,7 @@ from app.chains.agent_manager import AgentManager
 from app.tools.extraction_tools import ComprehensiveExtractionTool
 from app.callbacks.guvi_callback import send_guvi_callback
 
-app = FastAPI(title="Honeypot AI")
+app = FastAPI(title="ScamShield AI")
 
 # --- API KEY AUTH (GUVI / finals.md requirement) ---
 def require_api_key(x_api_key: str = Header(default="", alias="x-api-key")) -> None:
