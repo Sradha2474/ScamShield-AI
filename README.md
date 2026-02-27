@@ -68,22 +68,36 @@ Persona       Persona
 ScamShield-AI/
 │
 ├── app/
-│   ├── main.py              # FastAPI entry point
-│   ├── agents/              # AI agent logic
-│   ├── api/                 # API route handlers
-│   ├── callbacks/           # GUVI callback integration
-│   ├── chains/              # LangChain agent manager
-│   ├── memory/              # Session store & history
-│   ├── personas/            # AI persona definitions
-│   ├── schemas.py           # Pydantic models
-│   ├── tools/               # Detection & extraction tools
-│   └── utils/               # Helper utilities
+│   ├── main.py                      # FastAPI entry point
+│   ├── schemas.py                   # Pydantic models & data schemas
+│   │
+│   ├── api/
+│   │   └── honeypot_handler.py      # Main controller & route logic
+│   │
+│   ├── agents/
+│   │   ├── scam_detector_agent.py   # Scam classification agent
+│   │   ├── persona_agent.py         # Victim/neutral persona agent
+│   │   └── extraction_agent.py      # Intelligence extraction agent
+│   │
+│   ├── tools/
+│   │   ├── detection_tools.py       # Hybrid scam detection tools
+│   │   └── extraction_tools.py      # UPI/phone/link extraction tools
+│   │
+│   ├── memory/
+│   │   └── session_store.py         # Session state & conversation history
+│   │
+│   ├── callbacks/
+│   │   └── guvi_callback.py         # GUVI platform callback integration
+│   │
+│   └── utils/
+│       ├── constants.py             # App-wide constants & config
+│       └── helpers.py               # Shared utility functions
 │
-├── demo_conversation.py     # Demo scam conversation
-├── demo_non_scam.py         # Demo non-scam conversation
-├── requirements.txt         # Python dependencies
-├── test_api_key.py          # API key test script
-└── .env                     # Environment variables (not committed)
+├── demo_conversation.py             # Demo scam conversation script
+├── demo_non_scam.py                 # Demo non-scam conversation script
+├── requirements.txt                 # Python dependencies
+├── test_api_key.py                  # API key test script
+└── .env                             # Environment variables (not committed)
 ```
 
 ---
